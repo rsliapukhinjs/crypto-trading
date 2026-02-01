@@ -1,0 +1,26 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.demoHint {
+  background: var(--color-surface-light);
+  padding: 1rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.875rem;
+}
+
+.demoHint p {
+  margin: 0.25rem 0;
+}
+
+.submitButton {
+  margin-top: 0.5rem;
+}

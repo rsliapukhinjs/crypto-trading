@@ -1,14 +1,18 @@
 import { NavLink } from "react-router";
 import useAuthStore from "../stores/authStore";
+import AuthModal from "./AuthModal";
 import Button from "../components/Button";
 import styles from "./Header.module.css";
+import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
 
 const Header = () => {
   const { isLoggedIn, user, logout } = useAuthStore();
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
-  console.log(isAuthModalOpen);
+  const handleLogout = () => {
+    logout();
+  };
 
   return (
     <header className={styles.header}>
@@ -35,22 +39,29 @@ const Header = () => {
         {isLoggedIn ? (
           <>
             <span className={styles.userEmail}>{user?.email}</span>
-            <Button variant="ghost" size="sm" onClick={logout}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowLogoutConfirm(true)}
+            >
               Logout
             </Button>
           </>
         ) : (
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => setIsAuthModalOpen(true)}
-          >
-            Login
-          </Button>
+          <AuthModal />
         )}
       </div>
 
-      {/* Auth Modal - we'll create this in Phase 4 */}
+      <ConfirmModal
+        open={showLogoutConfirm}
+        onOpenChange={setShowLogoutConfirm}
+        title="Confirm Logout"
+        message="Are you sure you want to log out?"
+        confirmText="Logout"
+        cancelText="Cancel"
+        onConfirm={handleLogout}
+        variant="warning"
+      />
     </header>
   );
 };

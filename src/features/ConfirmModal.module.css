@@ -1,0 +1,22 @@
+.content {
+  padding: 0.5rem 0;
+}
+
+.message {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.cancelButton {
+  min-width: 80px;
+}
+
+.confirmButton {
+  min-width: 80px;
+}

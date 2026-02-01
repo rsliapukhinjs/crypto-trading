@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
 import styles from "./RootLayout.module.css";
+import Toast from "../components/Toast";
 
 const RootLayout = () => {
   return (
@@ -11,6 +12,7 @@ const RootLayout = () => {
         <Outlet />
       </main>
       <Footer />
+      <Toast />
     </div>
   );
 };
