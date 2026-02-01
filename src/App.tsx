@@ -1,5 +1,24 @@
+import { BrowserRouter, Routes, Route } from "react-router";
+import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
+import RootLayout from "./features/RootLayout";
+import HomePage from "./pages/HomePage";
+import TradePage from "./pages/TradePage";
+
+const queryClient = new QueryClient();
+
 const App = () => {
-  return <h1>Crypto Trading App</h1>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<RootLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/trade" element={<TradePage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </QueryClientProvider>
+  );
 };
 
 export default App;
