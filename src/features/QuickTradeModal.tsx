@@ -28,7 +28,7 @@ const QuickTradeModal = ({
     if (!asset || !amount) return;
 
     success(
-      `${type === "buy" ? "Buy" : "Sell"} order: ${amount} ${asset.symbol.toUpperCase()}`,
+      `You can ${type === "buy" ? "buy" : "sell"} ${amount} ${asset.symbol.toUpperCase()} for ${formatCurrency(parseFloat(amount) * asset.current_price)}`,
     );
     onOpenChange(false);
     setAmount("");

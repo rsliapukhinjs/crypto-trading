@@ -5,6 +5,7 @@ import Button from "../components/Button";
 import { formatCurrency } from "../utils/formatters";
 import useToast from "../hooks/useToast";
 import styles from "./TradeForm.module.css";
+import { UpdateIcon } from "@radix-ui/react-icons";
 
 type Props = {
   assets: CryptoAsset[];
@@ -128,14 +129,14 @@ const TradeForm = ({
       </div>
 
       {/* Swap Button - Between the two fields */}
-      <button
+      <Button
         type="button"
         onClick={handleSwap}
         className={styles.swapButton}
         title={isSwapped ? "Swap to Crypto First" : "Swap to USD First"}
       >
-        ↕️ Swap
-      </button>
+        <UpdateIcon /> Swap
+      </Button>
 
       {/* Field 2: The other field (shows calculation) */}
       <div className={styles.field}>

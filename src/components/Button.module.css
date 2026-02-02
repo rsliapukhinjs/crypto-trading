@@ -4,6 +4,10 @@
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .button:disabled {
@@ -38,4 +42,10 @@
 .lg {
   padding: 14px 28px;
   font-size: 18px;
+}
+
+/* Add disabled styles if not already there */
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
